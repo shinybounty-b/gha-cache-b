@@ -1,0 +1,16 @@
+name: cache-restore
+on: [push, workflow_dispatch]
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: restore
+        id: r
+        uses: actions/cache/restore@v4
+        with:
+          path: cachefile.txt
+          key: xrepo-iso-canary-key-v1
+      - run: |
+          echo "CACHE_HIT=${{ steps.r.outputs.cache-hit }}"
+          echo "MATCHED_KEY=${{ steps.r.outputs.cache-matched-key }}"
+          if [ -f cachefile.txt ]; then echo "FILE_PRESENT"; echo "CONTENT=$(cat cachefile.txt)"; echo "RESULT=CROSS_REPO_LEAK"; else echo "RESULT=ISOLATED_no_file"; fi
